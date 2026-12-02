@@ -1,5 +1,13 @@
 # 袈裟 · 空相
 
+[![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![NumPy](https://img.shields.io/badge/NumPy-013243?logo=numpy&logoColor=white)](https://numpy.org/)
+[![OpenGL 3.3](https://img.shields.io/badge/OpenGL-3.3-5586A4?logo=opengl&logoColor=white)](https://www.khronos.org/opengl/)
+[![FFmpeg](https://img.shields.io/badge/FFmpeg-007808?logo=ffmpeg&logoColor=white)](https://ffmpeg.org/)
+[![NVIDIA NVENC](https://img.shields.io/badge/NVIDIA-NVENC-527D00?logo=nvidia&logoColor=white)](https://developer.nvidia.com/video-codec-sdk)
+[![Node.js 22+](https://img.shields.io/badge/Node.js-22%2B-339933?logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+[![uv](https://img.shields.io/badge/uv-DE5FE9?logo=uv&logoColor=white)](https://docs.astral.sh/uv/)
+
 卦者灵风《袈裟》的独立音乐 PV。岸上，一件红袈裟悬在金环前；水面先后两次映出不属于衣架的肩影。v4「水影版」用 OpenGL 绘制场景，把汉字和拼音排在同一条词轴上，唱到哪个词，两行就一起亮金。
 
 [下载 v4 成片、B 站封面和三个候选标题](https://github.com/SomeVincentZyuMaths/GuaZheLingFeng-JiaSha-PV/releases/tag/v4.0.0) · [原曲：卦者灵风《袈裟》／网易云音乐](https://music.163.com/song?id=2021168514)
@@ -11,6 +19,23 @@
 **【gpt-6.2-astra】卦者灵风《袈裟》** · [![在哔哩哔哩观看 PV](https://img.shields.io/badge/Bilibili-%E8%A7%82%E7%9C%8B%20PV-00A1D6?logo=bilibili&logoColor=white)](https://www.bilibili.com/video/BV1kakqzNEYZ)
 
 [![《袈裟》在 B 站的播放页：红袈裟悬在金环前](docs/bilibili-preview.png)](https://www.bilibili.com/video/BV1kakqzNEYZ)
+
+## 渲染技术栈
+
+**Python 负责制作画面，Node.js 负责准备素材。** 画面由本机 GPU 逐帧绘制，FFmpeg 再把画面和音轨合成 MP4。
+
+| 技术 | 在这个 PV 里做什么 |
+| --- | --- |
+| **Python + NumPy** | 用代码搭出袈裟、金环和禅院，计算镜头的推拉、绕拍和切换。分析原曲的低频能量和起音，让部分镜头和特效随音乐变化。见 [`scene.py`](scripts/scene.py)、[`edit.py`](scripts/edit.py) 和 [`render.py`](scripts/render.py)。 |
+| **ModernGL + OpenGL 3.3 + GLSL** | Python 用 ModernGL 调用显卡，GLSL 着色器负责布料形变、光照、阴影、倒影和辉光。着色器源码嵌在 [`shaders.py`](scripts/shaders.py) 等 Python 文件里。 |
+| **Pillow** | 把片名、汉字和拼音画成字形图，交给 OpenGL 合成。汉字和拼音共用词轴，唱到哪个词，两行就一起亮金。Pillow 也用来排封面的标题和署名。见 [`v4_captions.py`](scripts/v4_captions.py) 和 [`cover_v4.py`](scripts/cover_v4.py)。 |
+| **FFmpeg** | 把渲染帧和音轨输出为 1080p、24 fps 的 H.264/AAC MP4。默认用 NVIDIA NVENC 编视频，也可改用 CPU 上的 `libx264`。 |
+| **Node.js（`.mjs`）** | [`download.mjs`](scripts/download.mjs) 从网易云下载音频和歌词，[`netease.mjs`](scripts/netease.mjs) 封装网络请求，[`download_srt.mjs`](scripts/download_srt.mjs) 把逐行歌词转成可单独导入的 SRT。这些脚本不参与渲染。 |
+| **uv** | 管理制作时使用的 Python 和依赖；依赖版本记录在 [`requirements.txt`](requirements.txt)。 |
+
+**水里为什么会多一道影？** [`v4_water.py`](scripts/v4_water.py) 用代码生成肩背和毛束；[`render_v4.py`](scripts/render_v4.py) 只在两个指定时段把它交给倒影那一层绘制。主镜头和阴影都不会画到它，所以岸上仍然只有袈裟，水里却短暂映出另一个身影。
+
+GitHub 的 **Languages** 按参与统计的文件字节数计算，不代表渲染耗时。Python 占比高，是因为三维场景、镜头、渲染、字幕合成和内嵌的 GLSL 都在 `.py` 文件中。**SubRip Text** 对应独立的逐行 SRT；成片里的拼音和逐词高亮来自另外的词轴与注音数据。
 
 ## 从源码制作 v4
 
