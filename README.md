@@ -6,6 +6,12 @@
 
 ![袈裟 · 空相：一件红袈裟映在水上](https://github.com/SomeVincentZyuMaths/GuaZheLingFeng-JiaSha-PV/releases/download/v4.0.0/jiasha-v4-cover.jpg)
 
+## B 站投稿
+
+**【gpt-6.2-astra】卦者灵风《袈裟》** · [![在哔哩哔哩观看 PV](https://img.shields.io/badge/Bilibili-%E8%A7%82%E7%9C%8B%20PV-00A1D6?logo=bilibili&logoColor=white)](https://www.bilibili.com/video/BV1kakqzNEYZ)
+
+[![《袈裟》在 B 站的播放页：红袈裟悬在金环前](docs/bilibili-preview.png)](https://www.bilibili.com/video/BV1kakqzNEYZ)
+
 ## 从源码制作 v4
 
 以下命令在项目根目录执行。制作环境为 Windows、Python 3.12（用 `uv` 管理）和桌面 OpenGL 3.3。下载还需要 Node.js 22+、`curl` 和 `ffprobe`；视频编码需要 `ffmpeg`。汉字优先用思源宋体或 Noto Serif SC，亦可回退到系统宋体；拼音用 Cambria。脚本从 Windows 字体目录读取字库。
