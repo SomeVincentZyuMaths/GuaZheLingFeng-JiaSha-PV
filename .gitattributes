@@ -2,11 +2,12 @@
 .gitattributes text eol=lf
 .gitignore text eol=lf
 # Include Markdown even when Linguist normally treats it as documentation.
-*.[mM][dD] text eol=lf linguist-language=Markdown linguist-detectable -linguist-documentation
-*.[mM][aA][rR][kK][dD][oO][wW][nN] text eol=lf linguist-language=Markdown linguist-detectable -linguist-documentation
+*.[mM][dD] text eol=lf linguist-language=Markdown linguist-detectable -linguist-documentation -linguist-vendored -linguist-generated
+*.[mM][aA][rR][kK][dD][oO][wW][nN] text eol=lf linguist-language=Markdown linguist-detectable -linguist-documentation -linguist-vendored -linguist-generated
 *.mjs text eol=lf
 *.py text eol=lf
 *.json text eol=lf
 *.tsv text eol=lf
 *.txt text eol=lf
-*.srt text eol=lf linguist-language=subrip-text linguist-detectable=true
+# Count subtitle tracks as SubRip Text even though Linguist treats them as data.
+*.[sS][rR][tT] text eol=lf linguist-language=SubRip-Text linguist-detectable -linguist-documentation -linguist-vendored -linguist-generated
