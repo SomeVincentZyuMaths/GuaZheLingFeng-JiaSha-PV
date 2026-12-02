@@ -1,0 +1,4 @@
+# Render v1-v4 and the v4 cover (Python 3.12).
+moderngl==5.13.0
+numpy==2.5.5
+pillow==13.0.0
