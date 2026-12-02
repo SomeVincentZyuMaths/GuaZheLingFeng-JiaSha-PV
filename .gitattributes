@@ -1,7 +1,9 @@
 * text=auto
 .gitattributes text eol=lf
 .gitignore text eol=lf
-*.md text eol=lf
+# Include Markdown even when Linguist normally treats it as documentation.
+*.[mM][dD] text eol=lf linguist-language=Markdown linguist-detectable -linguist-documentation
+*.[mM][aA][rR][kK][dD][oO][wW][nN] text eol=lf linguist-language=Markdown linguist-detectable -linguist-documentation
 *.mjs text eol=lf
 *.py text eol=lf
 *.json text eol=lf
