@@ -7,3 +7,4 @@
 *.json text eol=lf
 *.tsv text eol=lf
 *.txt text eol=lf
+*.srt text eol=lf linguist-language=subrip-text linguist-detectable=true
