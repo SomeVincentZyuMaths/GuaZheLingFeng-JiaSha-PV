@@ -23,7 +23,7 @@ Thumbs.db
 !/lyric/*.v4.拼音.tsv
 !/lyric/*.srt
 
-# Never version media, local font files or alignment models.
+# Keep production media, local font files and alignment models out of Git.
 *.mp4
 *.mkv
 *.mov
@@ -39,6 +39,7 @@ Thumbs.db
 *.jpg
 *.jpeg
 *.png
+!/docs/bilibili-preview.png
 *.webp
 *.ttf
 *.ttc
