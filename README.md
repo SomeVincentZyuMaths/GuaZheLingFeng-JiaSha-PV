@@ -2,9 +2,9 @@
 
 卦者灵风《袈裟》的独立音乐 PV。岸上，一件红袈裟悬在金环前；水面先后两次映出不属于衣架的肩影。v4「水影版」用 OpenGL 绘制场景，把汉字和拼音排在同一条词轴上，唱到哪个词，两行就一起亮金。
 
-[下载 v4 成片、B 站封面和三个候选标题](https://github.com/SomeVincentZyuMaths/jiasha-kongxiang-pv/releases/tag/v4.0.0) · [原曲：卦者灵风《袈裟》／网易云音乐](https://music.163.com/song?id=2021168514)
+[下载 v4 成片、B 站封面和三个候选标题](https://github.com/SomeVincentZyuMaths/GuaZheLingFeng-JiaSha-PV/releases/tag/v4.0.0) · [原曲：卦者灵风《袈裟》／网易云音乐](https://music.163.com/song?id=2021168514)
 
-![袈裟 · 空相：一件红袈裟映在水上](https://github.com/SomeVincentZyuMaths/jiasha-kongxiang-pv/releases/download/v4.0.0/jiasha-v4-cover.jpg)
+![袈裟 · 空相：一件红袈裟映在水上](https://github.com/SomeVincentZyuMaths/GuaZheLingFeng-JiaSha-PV/releases/download/v4.0.0/jiasha-v4-cover.jpg)
 
 ## 从源码制作 v4
 
