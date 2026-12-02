@@ -3,29 +3,15 @@ import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {dirname, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync} from 'node:fs';
+import {existsSync, mkdirSync, readFileSync} from 'node:fs';
+import {api, artist, atomic, downloadLyrics, id, request, stem, title} from './netease.mjs';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const id = 2021168514, title = '袈裟', artist = '卦者灵风', stem = artist + ' - ' + title;
-const host = 'https://music.163.com', curl = process.platform === 'win32' ? 'curl.exe' : 'curl';
-function request(url) {
-  const r = spawnSync(curl,['--fail','--silent','--show-error','--location','--retry','2','--connect-timeout','12','--max-time','75','--proto','=https','--proto-redir','=https','--user-agent','Mozilla/5.0','--referer',host+'/',url],{maxBuffer:50*1024*1024});
-  if(r.error || r.status !== 0) throw Error(r.error?.message || r.stderr.toString().trim());
-  return r.stdout;
-}
-function api(path,args) { return JSON.parse(request(host+path+'?'+new URLSearchParams(args)).toString('utf8')); }
 function md5(b){return createHash('md5').update(b).digest('hex');}
-function atomic(path,b,check) {
-  if(existsSync(path) && Buffer.from(b).equals(readFileSync(path))) { if(check)check(path); return; }
-  const tmp=path+'.'+process.pid+'.part';try{writeFileSync(tmp,b,{flag:'wx'}); if(check)check(tmp); renameSync(tmp,path);}finally{rmSync(tmp,{force:true});}
-}
 const rows=api('/api/search/get/web',{s:artist+' '+title,type:1,limit:8,offset:0}).result?.songs||[];
 const song=rows.find(x=>x.id===id && x.name===title && x.artists.some(a=>a.name===artist));
 if(!song) throw Error('网易云返回的歌曲名、歌手或 ID 不匹配。');
 const ldir=join(root,'lyric'),mdir=join(root,'music');mkdirSync(ldir,{recursive:true});mkdirSync(mdir,{recursive:true});
-let lyrics;
-try {lyrics=api('/api/song/lyric/v1',{id,cp:'false',lv:-1,tv:-1,kv:-1,yv:-1,ytv:-1,yrv:-1});} catch {}
-if(!lyrics?.lrc?.lyric)lyrics=api('/api/song/lyric',{id,lv:-1,tv:-1,kv:-1});
-if(!/\[\d+:\d+\.\d+\]/.test(lyrics?.lrc?.lyric||''))throw Error('网易云未提供可用的逐行歌词。');
+const lyrics=downloadLyrics();
 let src;
 for(const br of [320000,192000,128000]){
  const a=api('/api/song/enhance/player/url',{ids:JSON.stringify([id]),br}).data?.[0];

@@ -17,10 +17,11 @@ __pycache__/
 Thumbs.db
 .DS_Store
 
-# Only the edited caption sources are required from lyric/.
+# Keep edited caption sources and the exported SRT from lyric/.
 /lyric/*
 !/lyric/*.v2.逐词.json
 !/lyric/*.v4.拼音.tsv
+!/lyric/*.srt
 
 # Never version media, local font files or alignment models.
 *.mp4

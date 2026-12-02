@@ -30,9 +30,21 @@ uv run --no-project --python 3.12 --with-requirements requirements.txt python -B
 | 要找的内容 | 入口 |
 | --- | --- |
 | 音频、歌词下载 | [`scripts/download.mjs`](scripts/download.mjs) |
+| 下载并导出独立中文字幕 | [`scripts/download_srt.mjs`](scripts/download_srt.mjs)、[导出的 SRT](lyric/卦者灵风%20-%20袈裟.srt) |
 | v4 视频、镜头和水中倒影 | [`render_v4.py`](scripts/render_v4.py)、[`v4_water.py`](scripts/v4_water.py) |
 | 逐词时间、逐字拼音、字幕绘制 | [`lyric/`](lyric/)、[`v4_captions.py`](scripts/v4_captions.py) |
 | B 站封面取景和排字 | [`cover_v4.py`](scripts/cover_v4.py) |
 | 旧版镜头、材质和重新校时的方法 | [`scripts/README.md`](scripts/README.md) |
 
 Git 只收录制作代码、依赖清单和编辑过的字幕数据。原始音频、下载的原始歌词、字体、模型和渲染缓存不入库；v4 的 MP4、封面 JPG 和标题 TXT 作为 Release 附件单独备份。
+
+## 下载并导出 SRT
+
+用 Node.js 22+ 和 `curl`，无需下载音频或安装 FFmpeg：
+
+```powershell
+node scripts/download_srt.mjs
+node scripts/download_srt.mjs --output "export/v4/袈裟.zh-CN.srt"
+```
+
+默认导出 UTF-8 的 `lyric/卦者灵风 - 袈裟.srt`，可以单独导入播放器或剪辑软件。字幕使用网易云 LRC 的逐行起点，每句在下一句开始时结束（最多 7 秒），末句停留 3.3 秒。v4 画面里的逐词高亮和拼音仍由各自的字幕数据渲染。SRT 随源码提交，在 GitHub 语言统计中归为 **SubRip Text**。
